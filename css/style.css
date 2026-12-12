@@ -248,3 +248,29 @@ footer {
         gap: 10px;
     }
 }
+/* GitHub Icon */
+
+nav > a:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+}
+
+nav > a:last-child::before {
+    content: "";
+    width: 24px;
+    height: 24px;
+    background-color: currentColor;
+
+    mask: url("https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/github.svg")
+          center / contain no-repeat;
+
+    -webkit-mask: url("https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/github.svg")
+                  center / contain no-repeat;
+
+    transition: transform 0.3s ease;
+}
+
+nav > a:last-child:hover::before {
+    transform: rotate(-12deg) scale(1.15);
+}
