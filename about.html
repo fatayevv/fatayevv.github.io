@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Farid Atayev</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">FA.</a>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About Me</a>
+                <a href="projects.html">Projects</a>
+            </div>
+
+            <a href="https://github.com/fatayevv/fatayevv.github.io"
+               target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+        </nav>
+    </header>
+
+    <main class="game-container">
+
+        <div class="game-header">
+            <p class="subtitle">INTERACTIVE PROFILE</p>
+
+            <h1>Hack My <span>Profile.</span></h1>
+
+            <p class="description">
+                Five levels. Five challenges. One story.
+                Complete each challenge to discover who I am.
+            </p>
+        </div>
+
+        <div class="game-stats">
+            <span id="level">Level 1 / 5</span>
+            <span id="xp">0 XP</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="progress"></div>
+        </div>
+
+        <div class="level-map">
+            <div class="level-node current">01</div>
+            <div class="level-node">02</div>
+            <div class="level-node">03</div>
+            <div class="level-node">04</div>
+            <div class="level-node">05</div>
+        </div>
+
+        <section class="game-card">
+
+            <div class="terminal-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <p>farid@portfolio:~$</p>
+            </div>
+
+            <div class="game-body">
+
+                <p id="category">01 / EDUCATION</p>
+
+                <h2 id="question">
+                    Initializing challenge...
+                </h2>
+
+                <div id="answers"></div>
+
+                <p id="feedback" aria-live="polite"></p>
+
+                <div id="unlocked-info" hidden>
+                    <h3>ACCESS GRANTED</h3>
+                    <p id="story"></p>
+                </div>
+
+                <button id="next-btn" hidden>
+                    Next Level →
+                </button>
+
+            </div>
+
+        </section>
+
+        <section id="final-screen" hidden>
+            <h2>🏆 Profile Unlocked!</h2>
+
+            <p>You have successfully completed all five levels.</p>
+
+            <div id="final-profile"></div>
+
+            <button id="restart-btn">
+                Play Again ↻
+            </button>
+
+            <a href="projects.html" class="primary-btn">
+                Explore Projects →
+            </a>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Farid Atayev</p>
+        <p>ADA University · SITE 1101</p>
+    </footer>
+
+    <script src="js/game.js"></script>
+
+</body>
+</html>

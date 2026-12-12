@@ -1,0 +1,360 @@
+/* Game Layout */
+
+.game-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 70px auto;
+    animation: fadeUp 0.8s ease;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.game-header h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    margin-bottom: 20px;
+}
+
+.game-header .description {
+    margin: auto;
+}
+
+/* Game Statistics */
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+#xp {
+    color: var(--primary);
+}
+
+/* Progress Bar */
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #1e293b;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6, #64ffda);
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+/* Level Map */
+
+.level-map {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 35px 0;
+    position: relative;
+}
+
+.level-map::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #243044;
+}
+
+.level-node {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #111827;
+    border: 2px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-weight: 700;
+    position: relative;
+    transition: 0.4s;
+}
+
+.level-node.current {
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 0 25px #64ffda40;
+    animation: pulse 2s infinite;
+}
+
+.level-node.completed {
+    background: var(--primary);
+    color: #090d16;
+    border-color: var(--primary);
+    animation: none;
+}
+
+/* Terminal Design */
+
+.game-card {
+    background: #0d1422;
+    border: 1px solid #263448;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px #00000040;
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #151e2e;
+    padding: 18px 25px;
+    border-bottom: 1px solid #263448;
+}
+
+.terminal-header p {
+    font-family: monospace;
+    color: #94a3b8;
+    margin-left: 12px;
+    font-size: 14px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.red {
+    background: #ff5f57;
+}
+
+.yellow {
+    background: #ffbd2e;
+}
+
+.green {
+    background: #28c840;
+}
+
+/* Questions */
+
+.game-body {
+    padding: 40px;
+}
+
+#category {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+#question {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 30px;
+}
+
+/* Answer Buttons */
+
+#answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+#answers button {
+    background: #151f30;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.3s;
+    text-align: left;
+}
+
+#answers button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-3px);
+    background: #12302f;
+}
+
+#answers button.correct {
+    background: #103b31;
+    border-color: #34d399;
+    color: #6ee7b7;
+}
+
+#answers button.wrong {
+    background: #421e2a;
+    border-color: #fb7185;
+    color: #fda4af;
+    animation: shake 0.35s;
+}
+
+#answers button:disabled {
+    cursor: default;
+}
+
+/* Unlocked Information */
+
+#feedback {
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+#unlocked-info {
+    margin-top: 25px;
+    background: #64ffda0a;
+    border-left: 3px solid var(--primary);
+    padding: 22px;
+    border-radius: 8px;
+    animation: fadeUp 0.5s ease;
+}
+
+#unlocked-info h3 {
+    color: var(--primary);
+    font-family: monospace;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+#story {
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+/* Game Controls */
+
+#next-btn,
+#restart-btn {
+    background: var(--primary);
+    color: #090d16;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 28px;
+    font-weight: 700;
+    font-size: 16px;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+#next-btn:hover,
+#restart-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #64ffda40;
+}
+
+/* Final Screen */
+
+#final-screen {
+    text-align: center;
+    padding: 40px;
+    background: #0d1422;
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    animation: fadeUp 0.8s ease;
+}
+
+#final-screen h2 {
+    color: var(--primary);
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+#final-screen p {
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+#final-profile {
+    margin: 30px 0;
+    text-align: left;
+}
+
+#final-profile h3 {
+    color: var(--primary);
+    margin: 20px 0 8px;
+}
+
+#final-screen .primary-btn {
+    display: inline-block;
+    margin: 15px;
+}
+
+/* Animations */
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 10px #64ffda30;
+    }
+
+    50% {
+        box-shadow: 0 0 25px #64ffda70;
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
+}
+
+/* Mobile Design */
+
+@media (max-width: 600px) {
+    .game-container {
+        margin: 40px auto;
+    }
+
+    .game-body {
+        padding: 22px;
+    }
+
+    #answers {
+        grid-template-columns: 1fr;
+    }
+
+    #question {
+        font-size: 21px;
+    }
+
+    .level-node {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+
+    #final-screen {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
